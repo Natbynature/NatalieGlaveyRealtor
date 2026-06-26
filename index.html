@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natalie Glavey | Real Estate</title>
+
+  <!-- Favicon — tiny house in earthy green -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%233B5E45'/><text y='78' x='12' font-size='72'>🏡</text></svg>" />
+
+  <!-- Google Analytics — replace G-XXXXXXXXXX with your real Measurement ID -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script> -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Caveat:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --beige:      #F5F0E8;
+      --beige-dark: #EDE5D8;
+      --green:      #3B5E45;
+      --green-mid:  #4E7A5A;
+      --sage:       #A8BFA8;
+      --bark:       #7A5230;
+      --bark-light: #9E6B40;
+      --text:       #2C2416;
+      --muted:      #7A6E5F;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--beige);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--beige);
+      border-bottom: 1.5px solid var(--sage);
+      display: flex; align-items: center;
+      padding: 0 5vw;
+      height: 68px;
+      gap: 2rem;
+    }
+
+    .nav-name {
+      font-family: 'Pacifico', cursive;
+      color: var(--green);
+      font-size: 1.4rem;
+      white-space: nowrap;
+      margin-right: auto;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    .btn-book {
+      background: var(--green);
+      color: var(--beige);
+      border: none; cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.6rem 1.5rem;
+      border-radius: 2px;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-book:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+    /* ── HERO PHOTO ── */
+    .hero-photo {
+      width: 100%;
+      height: 520px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-photo img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block;
+    }
+    /* Placeholder shown until you swap in a real image */
+    .hero-photo-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #c8b89a 0%, #8faf8a 50%, #3b5e45 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .hero-photo-placeholder svg { opacity: 0.5; }
+    .hero-photo-placeholder p {
+      font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+
+    /* soft gradient fade at bottom of hero photo */
+    .hero-photo::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, transparent, var(--beige));
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 5rem 8vw 6rem;
+      background: var(--beige);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 2.5rem;
+    }
+
+    .about-text h2 {
+      font-family: 'Pacifico', cursive;
+      color: var(--green);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.3;
+      margin-bottom: 1.4rem;
+    }
+
+    .about-text p {
+      font-family: 'Lora', serif;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.9;
+      margin-bottom: 1.1rem;
+    }
+
+    .about-text p strong { color: var(--text); font-weight: 600; }
+
+    .about-text .signature {
+      margin-top: 2rem;
+      font-family: 'Pacifico', cursive;
+      color: var(--bark);
+      font-size: 1.6rem;
+    }
+
+    /* Photo frame — decorative offset border */
+    .about-photo-wrap {
+      position: relative;
+    }
+    .about-photo-wrap::before {
+      content: '';
+      position: absolute;
+      top: 18px; left: 18px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--sage);
+      border-radius: 4px;
+      z-index: 0;
+    }
+    .about-photo {
+      position: relative; z-index: 1;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .about-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    /* Placeholder until you add your photo */
+    .about-photo-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(145deg, var(--sage) 0%, var(--green) 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem; padding: 2rem; text-align: center;
+      color: rgba(255,255,255,0.75);
+    }
+    .about-photo-placeholder p {
+      font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ── SECTION HEADING STYLE (reusable) ── */
+    .section-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--bark); margin-bottom: 0.5rem;
+    }
+    .section-rule {
+      width: 50px; height: 2px;
+      background: var(--sage); margin-top: 1.2rem;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .about-photo-wrap { max-width: 360px; margin: 0 auto; }
+      /* Stack photo above text on mobile */
+      .about-grid { direction: ltr; }
+      .about-photo-wrap { order: -1; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-photo { height: 280px; }
+      #about { padding: 3.5rem 6vw 4rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── LISTINGS SECTION ── */
+    #listings {
+      padding: 6rem 8vw;
+      background: var(--beige-dark);
+      overflow: hidden;
+    }
+
+    #listings .section-eyebrow { color: var(--bark); }
+
+    #listings h2 {
+      font-family: 'Pacifico', cursive;
+      color: var(--green);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-top: 0.4rem;
+      margin-bottom: 3.5rem;
+    }
+
+    /* The card stack stage */
+    .polaroid-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    /* Arrow buttons */
+    .pol-arrow {
+      background: white;
+      border: 2px solid var(--sage);
+      color: var(--green);
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s, transform 0.15s, border-color 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .pol-arrow:hover {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+      transform: scale(1.08);
+    }
+    .pol-arrow:disabled { opacity: 0.3; cursor: default; transform: none; }
+
+    /* Stack container */
+    .polaroid-stack {
+      position: relative;
+      width: 340px;
+      height: 440px;
+      flex-shrink: 0;
+    }
+
+    /* Individual polaroid card */
+    .polaroid-card {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      background: #fffef9;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.1);
+      padding: 12px 12px 0 12px;
+      cursor: default;
+      /* each card gets its own rotation via inline style */
+      transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+                  opacity 0.45s ease;
+      transform-origin: center bottom;
+      will-change: transform, opacity;
+    }
+
+    /* The photo portion of the polaroid */
+    .pol-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      position: relative;
+      background: var(--sage);
+    }
+    .pol-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .pol-photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Label strip — the Polaroid white bottom */
+    .pol-label {
+      padding: 10px 4px 14px;
+      position: relative;
+      min-height: 90px;
+    }
+
+    /* Details that animate in */
+    .pol-details {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s ease 0.15s, transform 0.4s ease 0.15s;
+    }
+    .polaroid-card.is-active .pol-details {
+      opacity: 1;
+      transform: none;
+    }
+
+    .pol-address {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .pol-price {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--bark);
+    }
+    .pol-meta {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 3px;
+      display: flex; gap: 0.8rem;
+    }
+
+    /* Status badge */
+    .pol-badge {
+      position: absolute;
+      top: 8px; right: 8px;
+      background: var(--green);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 8px;
+    }
+
+    /* Inquire link inside label */
+    .pol-inquire {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      color: var(--green);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Counter dots */
+    .pol-dots {
+      display: flex; gap: 0.5rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    .pol-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--sage);
+      transition: background 0.3s, transform 0.3s;
+    }
+    .pol-dot.active {
+      background: var(--green);
+      transform: scale(1.3);
+    }
+
+    /* card states */
+    .polaroid-card.is-active   { z-index: 10; }
+    .polaroid-card.is-behind-1 { z-index: 9; }
+    .polaroid-card.is-behind-2 { z-index: 8; }
+    .polaroid-card.is-gone     { z-index: 7; opacity: 0; pointer-events: none; }
+
+    @media (max-width: 600px) {
+      .polaroid-stack { width: 280px; height: 380px; }
+      .pol-arrow { width: 42px; height: 42px; font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="nav-name">Natalie Glavey</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#listings">Listings</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn-book">Book Now</a>
+  </nav>
+
+  <!-- ── HERO PHOTO ── -->
+  <div class="hero-photo">
+    <!--
+      TO ADD YOUR HOUSE PHOTO:
+      Replace the placeholder div below with:
+      <img src="your-house-photo.jpg" alt="A beautiful home in Calhoun County, Alabama" />
+    -->
+    <div class="hero-photo-placeholder">
+      <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round">
+        <path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/>
+        <rect x="9" y="14" width="6" height="7"/>
+        <path d="M9 3v3"/>
+      </svg>
+      <p>Your cozy house photo goes here</p>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <p class="section-eyebrow reveal">Oxford, Alabama · Calhoun County</p>
+
+    <div class="about-grid">
+
+      <!-- LEFT: Text -->
+      <div class="about-text reveal">
+        <h2>Hey, I'm Natalie!</h2>
+        <p>
+          I'm a real estate agent rooted right here in <strong>Oxford, Alabama</strong>, and I am passionate about helping people find their perfect place to call home across <strong>Calhoun County and Eastern Alabama</strong>.
+        </p>
+        <p>
+          For me, real estate has always been about people first. Buying or selling a home is a big deal — emotionally and financially — and I take that seriously. I'll always give you my honest opinion, keep you informed every step of the way, and work hard to make the process as smooth (and even fun!) as possible.
+        </p>
+        <p>
+          When I'm not helping clients, you'll find me enjoying everything I love about this area — because this isn't just where I work. It's home.
+        </p>
+        <div class="signature">— Natalie</div>
+      </div>
+
+      <!-- RIGHT: Photo -->
+      <div class="about-photo-wrap reveal reveal-delay-1">
+        <div class="about-photo">
+          <!--
+            TO ADD YOUR PHOTO:
+            Replace the placeholder div below with:
+            <img src="your-headshot.jpg" alt="Natalie Glavey, Real Estate Agent" />
+          -->
+          <div class="about-photo-placeholder">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <p>Your photo goes here</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── LISTINGS ── -->
+  <section id="listings">
+    <p class="section-eyebrow reveal">Current Listings</p>
+    <h2 class="reveal">Homes available right now.</h2>
+
+    <div class="polaroid-stage reveal">
+
+      <!-- PREV ARROW -->
+      <button class="pol-arrow" id="polPrev" aria-label="Previous listing">&#8592;</button>
+
+      <!-- CARD STACK -->
+      <div class="polaroid-stack" id="polStack"></div>
+
+      <!-- NEXT ARROW -->
+      <button class="pol-arrow" id="polNext" aria-label="Next listing">&#8594;</button>
+
+    </div>
+
+    <!-- Dot indicators -->
+    <div class="pol-dots" id="polDots"></div>
+  </section>
+
+  <script>
+    // ── LISTINGS DATA ──
+    // To add a real photo: replace the `color` with `img: 'your-photo.jpg'`
+    const listings = [
+      {
+        address: '123 Magnolia Lane\nOxford, AL 36203',
+        price: '$284,900',
+        beds: '3 bed', baths: '2 bath', sqft: '1,850 sqft',
+        status: 'For Sale',
+        color: 'linear-gradient(135deg, #a8bfa8 0%, #3b5e45 100%)',
+      },
+      {
+        address: '456 Hickory Ridge Rd\nAnniston, AL 36201',
+        price: '$349,000',
+        beds: '4 bed', baths: '3 bath', sqft: '2,340 sqft',
+        status: 'For Sale',
+        color: 'linear-gradient(135deg, #c8b89a 0%, #7a5230 100%)',
+      },
+      {
+        address: '789 Pine Hollow Dr\nJacksonville, AL 36265',
+        price: '$189,500',
+        beds: '3 bed', baths: '2 bath', sqft: '1,420 sqft',
+        status: 'New Listing',
+        color: 'linear-gradient(135deg, #d4c9b0 0%, #8faf8a 100%)',
+      },
+      {
+        address: '22 Creekside Ct\nOxford, AL 36203',
+        price: '$415,000',
+        beds: '4 bed', baths: '3 bath', sqft: '2,780 sqft',
+        status: 'For Sale',
+        color: 'linear-gradient(135deg, #9e8c78 0%, #3b5e45 100%)',
+      },
+    ];
+
+    // Slight random rotations to make the stack feel real
+    const rotations = [-3.5, 2.2, -1.4, 3.0, -2.7, 1.8];
+
+    let current = 0;
+    const stack  = document.getElementById('polStack');
+    const dotsEl = document.getElementById('polDots');
+    const prevBtn = document.getElementById('polPrev');
+    const nextBtn = document.getElementById('polNext');
+
+    // Build all cards
+    listings.forEach((l, i) => {
+      const card = document.createElement('div');
+      card.className = 'polaroid-card';
+      card.dataset.index = i;
+
+      const photoContent = l.img
+        ? `<img src="${l.img}" alt="${l.address}" />`
+        : `<div class="pol-photo-placeholder" style="background:${l.color}"></div>`;
+
+      card.innerHTML = `
+        <div class="pol-photo">
+          ${photoContent}
+          <span class="pol-badge">${l.status}</span>
+        </div>
+        <div class="pol-label">
+          <div class="pol-details">
+            <div class="pol-address">${l.address.replace('\n','<br>')}</div>
+            <div class="pol-price">${l.price}</div>
+            <div class="pol-meta">
+              <span>${l.beds}</span>
+              <span>${l.baths}</span>
+              <span>${l.sqft}</span>
+            </div>
+            <a class="pol-inquire" href="#contact">Inquire →</a>
+          </div>
+        </div>
+      `;
+      stack.appendChild(card);
+    });
+
+    // Build dots
+    listings.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'pol-dot' + (i === 0 ? ' active' : '');
+      dotsEl.appendChild(dot);
+    });
+
+    function getCards() { return [...stack.querySelectorAll('.polaroid-card')]; }
+    function getDots()  { return [...dotsEl.querySelectorAll('.pol-dot')]; }
+
+    function applyLayout() {
+      const cards = getCards();
+      const dots  = getDots();
+      const total = cards.length;
+
+      cards.forEach((card, i) => {
+        // Remove all state classes
+        card.classList.remove('is-active','is-behind-1','is-behind-2','is-gone');
+
+        const rel = i - current; // relative position to active
+
+        if (rel === 0) {
+          card.classList.add('is-active');
+          card.style.transform = 'rotate(0deg) translateY(0)';
+          card.style.opacity   = '1';
+        } else if (rel === 1) {
+          card.classList.add('is-behind-1');
+          card.style.transform = `rotate(${rotations[i % rotations.length]}deg) translateY(12px)`;
+          card.style.opacity   = '1';
+        } else if (rel === 2) {
+          card.classList.add('is-behind-2');
+          card.style.transform = `rotate(${rotations[(i+2) % rotations.length] * -1}deg) translateY(22px)`;
+          card.style.opacity   = '0.7';
+        } else if (rel < 0) {
+          // Already-seen cards fly out to the left
+          card.classList.add('is-gone');
+          card.style.transform = 'rotate(-15deg) translateX(-120%) translateY(-20px)';
+          card.style.opacity   = '0';
+        } else {
+          // Future cards hidden below
+          card.style.transform = `rotate(${rotations[i % rotations.length]}deg) translateY(30px)`;
+          card.style.opacity   = '0';
+          card.style.zIndex    = 6 - rel;
+        }
+      });
+
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === total - 1;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (current > 0) { current--; applyLayout(); }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (current < listings.length - 1) { current++; applyLayout(); }
+    });
+
+    applyLayout();
+  </script>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section id="testimonials">
+    <p class="section-eyebrow reveal">Kind Words</p>
+    <h2 class="testi-heading reveal">What my clients are saying.</h2>
+
+    <div class="testi-ticker-wrap reveal">
+      <div class="testi-ticker" id="testiTicker">
+
+        <!-- Card 1 -->
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Natalie made selling our family home such a smooth experience. She was patient, honest, and always had our best interests at heart. We couldn't have asked for a better guide."</p>
+          <div class="testi-author">
+            <div class="testi-initials" style="background:#a8bfa8;">SW</div>
+            <div>
+              <div class="testi-name">Sarah & Tom W.</div>
+              <div class="testi-location">Oxford, AL</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"As first-time buyers we were so nervous, but Natalie walked us through every single step. She never made us feel rushed and we found our dream home. So grateful!"</p>
+          <div class="testi-author">
+            <div class="testi-initials" style="background:#c8b89a;">ML</div>
+            <div>
+              <div class="testi-name">Marcus L.</div>
+              <div class="testi-location">Anniston, AL</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Her knowledge of the Calhoun County market blew me away. We sold above asking price faster than we ever expected. Natalie is the real deal — highly recommend!"</p>
+          <div class="testi-author">
+            <div class="testi-initials" style="background:#9e8c78;">DK</div>
+            <div>
+              <div class="testi-name">Donna K.</div>
+              <div class="testi-location">Jacksonville, AL</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"I relocated from out of state and Natalie went above and beyond to help me find the perfect place without even being able to tour in person. Total lifesaver!"</p>
+          <div class="testi-author">
+            <div class="testi-initials" style="background:#8faf8a;">RJ</div>
+            <div>
+              <div class="testi-name">Rachel J.</div>
+              <div class="testi-location">Relocated to Oxford, AL</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Working with Natalie felt like working with a friend who genuinely cared. She kept us calm through every step of a complicated purchase and it all worked out beautifully."</p>
+          <div class="testi-author">
+            <div class="testi-initials" style="background:#7a5230; color:white;">BP</div>
+            <div>
+              <div class="testi-name">Brian & Paula M.</div>
+              <div class="testi-location">Piedmont, AL</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end ticker -->
+    </div><!-- end wrap -->
+
+    <!-- Controls -->
+    <div class="testi-controls reveal">
+      <button class="testi-arrow" id="testiPrev" aria-label="Previous">&#8592;</button>
+      <div class="testi-dots" id="testiDots"></div>
+      <button class="testi-arrow" id="testiNext" aria-label="Next">&#8594;</button>
+    </div>
+
+  </section>
+
+  <style>
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      padding: 6rem 0 5rem;
+      background: var(--beige);
+      overflow: hidden;
+    }
+    #testimonials .section-eyebrow,
+    .testi-heading {
+      padding-left: 8vw;
+    }
+    .testi-heading {
+      font-family: 'Pacifico', cursive;
+      color: var(--green);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-top: 0.4rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Sliding window */
+    .testi-ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      padding: 1rem 0 1.5rem;
+    }
+    .testi-ticker {
+      display: flex;
+      gap: 1.8rem;
+      padding: 0.5rem 8vw 1rem;
+      transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Individual card */
+    .testi-card {
+      background: #fffef9;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.09), 0 1px 4px rgba(0,0,0,0.06);
+      padding: 2rem 1.8rem 1.8rem;
+      min-width: 320px;
+      max-width: 320px;
+      flex-shrink: 0;
+      position: relative;
+      /* subtle tape-strip top decoration */
+    }
+    .testi-card::before {
+      content: '';
+      position: absolute;
+      top: -10px; left: 50%; transform: translateX(-50%);
+      width: 60px; height: 20px;
+      background: rgba(168,191,168,0.45);
+      border-radius: 2px;
+    }
+
+    .testi-stars {
+      color: var(--bark-light);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .testi-quote {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border-top: 1px solid var(--beige-dark);
+      padding-top: 1rem;
+    }
+    .testi-initials {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1rem; font-weight: 600;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--text);
+    }
+    .testi-location {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-top: 1px;
+    }
+
+    /* Controls row */
+    .testi-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+    .testi-arrow {
+      background: white;
+      border: 2px solid var(--sage);
+      color: var(--green);
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.15s, border-color 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .testi-arrow:hover {
+      background: var(--green); color: white; border-color: var(--green);
+      transform: scale(1.08);
+    }
+    .testi-arrow:disabled { opacity: 0.3; cursor: default; transform: none; }
+
+    .testi-dots { display: flex; gap: 0.5rem; }
+    .testi-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--sage);
+      transition: background 0.3s, transform 0.3s;
+    }
+    .testi-dot.active { background: var(--green); transform: scale(1.35); }
+  </style>
+
+  <script>
+    // ── TESTIMONIALS SLIDER ──
+    (function() {
+      const ticker   = document.getElementById('testiTicker');
+      const dotsWrap = document.getElementById('testiDots');
+      const prevBtn  = document.getElementById('testiPrev');
+      const nextBtn  = document.getElementById('testiNext');
+      const cards    = [...ticker.querySelectorAll('.testi-card')];
+      const total    = cards.length;
+      let idx = 0;
+
+      // Build dots
+      cards.forEach((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'testi-dot' + (i === 0 ? ' active' : '');
+        dotsWrap.appendChild(d);
+      });
+
+      function getDots() { return [...dotsWrap.querySelectorAll('.testi-dot')]; }
+
+      function slide() {
+        // Card width + gap
+        const cardW = cards[0].offsetWidth;
+        const gap   = 28; // 1.8rem ≈ 28px
+        const offset = idx * (cardW + gap);
+        ticker.style.transform = `translateX(-${offset}px)`;
+        getDots().forEach((d, i) => d.classList.toggle('active', i === idx));
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === total - 1;
+      }
+
+      prevBtn.addEventListener('click', () => { if (idx > 0) { idx--; slide(); } });
+      nextBtn.addEventListener('click', () => { if (idx < total - 1) { idx++; slide(); } });
+
+      slide();
+    })();
+  </script>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="contact-inner">
+
+      <!-- Left: info + warmth -->
+      <div class="contact-left reveal">
+        <p class="section-eyebrow">Get In Touch</p>
+        <h2 class="contact-heading">Let's find your<br>perfect home.</h2>
+        <p class="contact-subtext">
+          Whether you're ready to jump in or just have a question, I'd love to hear from you. Fill out the form and I'll get back to you as soon as I can!
+        </p>
+
+        <div class="contact-details">
+          <div class="contact-detail-row">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-detail-label">Based In</div>
+              <div class="contact-detail-value">Oxford, Alabama</div>
+              <div class="contact-detail-sub">Serving Calhoun County &amp; Eastern Alabama</div>
+            </div>
+          </div>
+          <div class="contact-detail-row">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-value">(256) 000-0000</div>
+            </div>
+          </div>
+          <div class="contact-detail-row">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value">natalie@youremail.com</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-leaf">🌿</div>
+      </div>
+
+      <!-- Right: form card -->
+      <div class="contact-right reveal">
+        <div class="contact-card" id="contactCard">
+
+          <div class="form-tape"></div>
+
+          <h3 class="form-title">Say Hello!</h3>
+
+          <div class="form-group">
+            <label for="cf-name">Your Name <span class="req">*</span></label>
+            <input type="text" id="cf-name" placeholder="Jane Smith" autocomplete="name" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cf-email">Email Address <span class="req">*</span></label>
+              <input type="email" id="cf-email" placeholder="jane@email.com" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="cf-phone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="cf-phone" placeholder="(256) 000-0000" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cf-interest">I'm Interested In</label>
+            <select id="cf-interest">
+              <option value="">Select one…</option>
+              <option>Buying a Home</option>
+              <option>Selling a Home</option>
+              <option>Buying &amp; Selling</option>
+              <option>Just Have a Question</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" rows="3" placeholder="Tell me a little about what you're looking for…"></textarea>
+          </div>
+
+          <!-- Consent checkbox — required -->
+          <div class="consent-wrap" id="consentWrap">
+            <label class="consent-label">
+              <input type="checkbox" id="cf-consent" />
+              <span class="consent-box"></span>
+              <span class="consent-text">
+                I give Natalie Glavey permission to contact me by phone, email, or text about my real estate inquiry. I understand I can opt out at any time.
+              </span>
+            </label>
+            <p class="consent-error" id="consentError">Please check this box to continue.</p>
+          </div>
+
+          <button class="form-submit" id="formSubmit" onclick="handleContactSubmit()">
+            Send Message &nbsp;✉️
+          </button>
+
+        </div><!-- end contact-card -->
+
+        <!-- Success state -->
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">🏡</div>
+          <h3>Message received!</h3>
+          <p>Thanks for reaching out! Natalie will be in touch with you soon.</p>
+          <div class="success-sig">— Natalie Glavey</div>
+        </div>
+
+      </div><!-- end contact-right -->
+    </div><!-- end contact-inner -->
+  </section>
+
+  <!-- ── NEWSLETTER ── -->
+  <section id="newsletter">
+    <div class="nl-inner reveal">
+      <div class="nl-left">
+        <span class="nl-leaf">🌿</span>
+        <h2 class="nl-heading">Stay in the loop.</h2>
+        <p class="nl-sub">Sign up for my monthly newsletter and get home buying tips, local market updates, and a little Alabama charm delivered straight to your inbox. No spam — ever.</p>
+      </div>
+      <div class="nl-right">
+        <div class="nl-card" id="nlCard">
+          <div class="form-tape"></div>
+          <p class="nl-card-label">Yes, I'd love the newsletter!</p>
+          <div class="form-group">
+            <label for="nl-name">Your Name <span class="req">*</span></label>
+            <input type="text" id="nl-name" placeholder="Jane Smith" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="nl-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="nl-email" placeholder="jane@email.com" autocomplete="email" />
+          </div>
+          <!-- Opt-in consent -->
+          <div class="consent-wrap" id="nlConsentWrap">
+            <label class="consent-label">
+              <input type="checkbox" id="nl-consent" />
+              <span class="consent-box"></span>
+              <span class="consent-text">
+                I'd like to receive Natalie Glavey's monthly newsletter with real estate tips and local market updates. I can unsubscribe anytime.
+              </span>
+            </label>
+            <p class="consent-error" id="nlConsentError">Please check this box to subscribe.</p>
+          </div>
+          <button class="form-submit" onclick="handleNewsletterSubmit()">
+            Subscribe &nbsp;🌿
+          </button>
+        </div>
+        <!-- Success -->
+        <div class="form-success" id="nlSuccess">
+          <div class="success-icon">💌</div>
+          <h3>You're on the list!</h3>
+          <p>So glad to have you! Keep an eye on your inbox — your first newsletter is on its way.</p>
+          <div class="success-sig">— Natalie</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <!-- ── FLOATING CALL BUTTON ── -->
+  <a href="tel:+12560000000" class="float-call" aria-label="Call Natalie">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/>
+    </svg>
+    <span class="float-call-label">Call Natalie</span>
+  </a>
+
+  <!-- ── ANIMATED BANNER ── -->
+  <div class="journey-banner" aria-hidden="true">
+    <div class="journey-track">
+      <span>Let's start your journey</span>
+      <span class="journey-dot">✦</span>
+      <span>Let's start your journey</span>
+      <span class="journey-dot">✦</span>
+      <span>Let's start your journey</span>
+      <span class="journey-dot">✦</span>
+      <span>Let's start your journey</span>
+      <span class="journey-dot">✦</span>
+      <span>Let's start your journey</span>
+      <span class="journey-dot">✦</span>
+      <span>Let's start your journey</span>
+      <span class="journey-dot">✦</span>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Natalie <span>Glavey</span></div>
+    <p class="footer-copy">© 2026 Natalie Glavey Real Estate · Oxford, Alabama</p>
+    <div class="footer-right">
+      <!-- Social icons -->
+      <div class="footer-social">
+        <!-- Replace # with your real profile URLs -->
+        <a href="#" aria-label="Facebook" class="social-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram" class="social-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+      <nav class="footer-nav">
+        <a href="#about">About</a>
+        <a href="#listings">Listings</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <style>
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--beige-dark);
+      padding: 6rem 8vw 7rem;
+    }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    /* Left column */
+    .contact-heading {
+      font-family: 'Pacifico', cursive;
+      color: var(--green);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      line-height: 1.35;
+      margin: 0.4rem 0 1.2rem;
+    }
+    .contact-subtext {
+      font-family: 'Lora', serif;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.85;
+      margin-bottom: 2.5rem;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-detail-row { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-icon {
+      font-size: 1.2rem;
+      width: 38px; height: 38px;
+      background: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+    .contact-detail-label {
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--bark); margin-bottom: 2px;
+    }
+    .contact-detail-value {
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem; font-weight: 600; color: var(--text);
+    }
+    .contact-detail-sub {
+      font-size: 0.78rem; color: var(--muted); margin-top: 1px;
+    }
+    .contact-leaf {
+      font-size: 3rem; margin-top: 3rem; opacity: 0.35;
+      user-select: none;
+    }
+
+    /* Right: card */
+    .contact-card {
+      background: #fffef9;
+      box-shadow: 0 6px 28px rgba(0,0,0,0.1), 0 1px 4px rgba(0,0,0,0.06);
+      padding: 2.5rem 2.2rem 2.2rem;
+      position: relative;
+    }
+    .form-tape {
+      position: absolute;
+      top: -12px; left: 50%; transform: translateX(-50%);
+      width: 80px; height: 22px;
+      background: rgba(168,191,168,0.5);
+      border-radius: 2px;
+    }
+    .form-title {
+      font-family: 'Pacifico', cursive;
+      color: var(--green);
+      font-size: 1.6rem;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Form fields */
+    .form-group {
+      display: flex; flex-direction: column; gap: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      margin-bottom: 0;
+    }
+    .form-row .form-group { margin-bottom: 1.2rem; }
+
+    .form-group label {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .req { color: var(--bark); }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1.5px solid var(--beige-dark);
+      background: var(--beige);
+      padding: 0.75rem 0.9rem;
+      font-family: 'Lora', serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(168,191,168,0.2);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group select { cursor: pointer; }
+
+    /* Consent */
+    .consent-wrap {
+      margin: 0.4rem 0 1.6rem;
+    }
+    .consent-label {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      cursor: pointer;
+    }
+    .consent-label input[type="checkbox"] {
+      position: absolute; opacity: 0; width: 0; height: 0;
+    }
+    .consent-box {
+      width: 20px; height: 20px; min-width: 20px;
+      border: 2px solid var(--sage);
+      background: var(--beige);
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+      transition: background 0.2s, border-color 0.2s;
+      position: relative;
+    }
+    .consent-label input:checked ~ .consent-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .consent-label input:checked ~ .consent-box::after {
+      content: '';
+      position: absolute;
+      left: 5px; top: 2px;
+      width: 6px; height: 10px;
+      border: 2px solid white;
+      border-top: none; border-left: none;
+      transform: rotate(45deg);
+    }
+    .consent-text {
+      font-family: 'Lora', serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .consent-error {
+      display: none;
+      font-size: 0.78rem;
+      color: #b85c38;
+      margin-top: 0.5rem;
+      margin-left: 2rem;
+      font-style: italic;
+    }
+    .consent-wrap.has-error .consent-box { border-color: #b85c38; }
+    .consent-wrap.has-error .consent-error { display: block; }
+
+    /* Submit button */
+    .form-submit {
+      width: 100%;
+      background: var(--green);
+      color: var(--beige);
+      border: none; cursor: pointer;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.1rem;
+      padding: 0.9rem 1.5rem;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.03em;
+    }
+    .form-submit:hover { background: var(--green-mid); transform: translateY(-2px); }
+    .form-submit:active { transform: translateY(0); }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      background: #fffef9;
+      box-shadow: 0 6px 28px rgba(0,0,0,0.1);
+      padding: 4rem 2.5rem;
+      text-align: center;
+    }
+    .success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+    .form-success h3 {
+      font-family: 'Pacifico', cursive;
+      color: var(--green); font-size: 2rem; margin-bottom: 0.8rem;
+    }
+    .form-success p {
+      font-family: 'Lora', serif;
+      color: var(--muted); font-size: 1rem; line-height: 1.7;
+    }
+    .success-sig {
+      font-family: 'Pacifico', cursive;
+      color: var(--bark); font-size: 1.5rem;
+      margin-top: 1.8rem;
+    }
+
+    /* ── JOURNEY BANNER ── */
+    .journey-banner {
+      background: var(--bark-light);
+      overflow: hidden;
+      padding: 1.1rem 0;
+      white-space: nowrap;
+    }
+    .journey-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      animation: marquee 18s linear infinite;
+      will-change: transform;
+    }
+    .journey-track span {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.35rem;
+      color: var(--beige);
+      flex-shrink: 0;
+    }
+    .journey-dot {
+      color: #fffef9 !important;
+      font-size: 1rem !important;
+      align-self: center;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .journey-track { animation: none; }
+    }
+
+    /* ── FLOATING CALL BUTTON ── */
+    .float-call {
+      position: fixed;
+      bottom: 1.8rem; right: 1.8rem;
+      z-index: 200;
+      background: var(--green);
+      color: var(--beige);
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.75rem 1.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .float-call:hover {
+      background: var(--green-mid);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    /* On larger screens show label, on small screens just the icon */
+    @media (max-width: 500px) {
+      .float-call-label { display: none; }
+      .float-call { padding: 0.9rem; border-radius: 50%; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green);
+      padding: 2.5rem 8vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-name {
+      font-family: 'Pacifico', cursive;
+      color: var(--beige); font-size: 1.3rem;
+    }
+    .footer-name span { color: var(--sage); }
+    .footer-copy {
+      font-size: 0.78rem; color: rgba(240,235,224,0.55);
+      text-align: center;
+    }
+    .footer-right {
+      display: flex; align-items: center; gap: 1.8rem;
+    }
+    .footer-social {
+      display: flex; gap: 0.8rem;
+    }
+    .social-icon {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px solid rgba(168,191,168,0.4);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--sage);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+    .social-icon:hover {
+      background: var(--sage); color: var(--green);
+      border-color: var(--sage);
+    }
+    .footer-nav { display: flex; gap: 1.5rem; }
+    .footer-nav a {
+      color: rgba(240,235,224,0.65); font-size: 0.8rem;
+      text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: var(--sage); }
+
+    /* ── CONTACT RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; align-items: center; }
+      .footer-right { flex-direction: column; gap: 1rem; align-items: center; }
+      .footer-nav { justify-content: center; }
+    }
+
+    /* ── NEWSLETTER ── */
+    #newsletter {
+      background: var(--green);
+      padding: 5.5rem 8vw;
+    }
+    .nl-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .nl-leaf {
+      font-size: 2.2rem; display: block;
+      margin-bottom: 0.8rem; opacity: 0.7;
+    }
+    .nl-heading {
+      font-family: 'Pacifico', cursive;
+      color: var(--beige);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 1.2rem;
+      line-height: 1.3;
+    }
+    .nl-sub {
+      font-family: 'Lora', serif;
+      color: var(--beige);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+    .nl-card {
+      background: #fffef9;
+      box-shadow: 0 6px 28px rgba(0,0,0,0.18);
+      padding: 2.5rem 2.2rem 2.2rem;
+      position: relative;
+    }
+    .nl-card-label {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      color: var(--bark-light);
+      margin-bottom: 1.4rem;
+    }
+
+    @media (max-width: 860px) {
+      .nl-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+  </style>
+
+  <script>
+    function handleNewsletterSubmit() {
+      const name    = document.getElementById('nl-name').value.trim();
+      const email   = document.getElementById('nl-email').value.trim();
+      const consent = document.getElementById('nl-consent').checked;
+      const wrap    = document.getElementById('nlConsentWrap');
+
+      if (!name || !email) {
+        alert('Please enter your name and email address.');
+        return;
+      }
+      if (!consent) {
+        wrap.classList.add('has-error');
+        return;
+      }
+      wrap.classList.remove('has-error');
+      document.getElementById('nlCard').style.display = 'none';
+      const success = document.getElementById('nlSuccess');
+      success.style.display = 'block';
+    }
+
+    document.getElementById('nl-consent').addEventListener('change', function() {
+      if (this.checked) document.getElementById('nlConsentWrap').classList.remove('has-error');
+    });
+  </script>
+
+  <script>
+    function handleContactSubmit() {
+      const name    = document.getElementById('cf-name').value.trim();
+      const email   = document.getElementById('cf-email').value.trim();
+      const phone   = document.getElementById('cf-phone').value.trim();
+      const consent = document.getElementById('cf-consent').checked;
+      const consentWrap = document.getElementById('consentWrap');
+
+      // Basic validation
+      if (!name || !email || !phone) {
+        alert('Please fill in your name, email, and phone number.');
+        return;
+      }
+      if (!consent) {
+        consentWrap.classList.add('has-error');
+        document.getElementById('consentError').style.display = 'block';
+        return;
+      }
+
+      // Clear error if it was showing
+      consentWrap.classList.remove('has-error');
+
+      // Show success state
+      document.getElementById('contactCard').style.display = 'none';
+      const success = document.getElementById('formSuccess');
+      success.style.display = 'block';
+      success.style.animation = 'fadeUp 0.6s ease forwards';
+    }
+
+    // Live: clear consent error once they check the box
+    document.getElementById('cf-consent').addEventListener('change', function() {
+      if (this.checked) {
+        document.getElementById('consentWrap').classList.remove('has-error');
+      }
+    });
+  </script>
